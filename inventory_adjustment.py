@@ -15,7 +15,7 @@ import json
 CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".inventory_config.json")
 
 TEMPLATE_SHEET = "template"
-DETAIL_SHEET   = "Detail"
+DETAIL_SHEET   = "Detail(Do not delete)"
 
 COL_SAP_ID = 2   # B
 COL_H      = 8   # H: Description
@@ -497,6 +497,12 @@ class InventoryApp(tk.Tk):
             self._set_status(f"✅ 提交成功！U: {cur_u} → {new_u}  (Detail 行 {insert_row})")
             self._log(f"✅ [{self.matched_data['sap']}]  {sign}{qty}  "
                       f"U: {cur_u}→{new_u}  Detail行{insert_row}  {now_str}", "success")
+            messagebox.showinfo("操作成功",
+                                f"✅ 提交成功！\n\n"
+                                f"SAP:    {self.matched_data['sap']}\n"
+                                f"操作:   {sign}{qty}\n"
+                                f"库存:   {cur_u}  →  {new_u}\n"
+                                f"时间:   {now_str}")
 
         except PermissionError:
             messagebox.showerror("文件被占用", "Excel 文件正在被其他程序打开，请关闭后再试")
